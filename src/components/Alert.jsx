@@ -1,7 +1,26 @@
 // Start coding here
+import frown from "../assets/frown.png";
+import alertTriangle from "../assets/alert-triangle.png";
+import alertCircle from "../assets/alert-circle.png";
+import checkCircle from "../assets/check-circle.png";
 
 export default function Alert(props) {
-  const { bgColor, message, icon} = props;
+  let bgColor = "";
+  let AlertIcon;
+
+  if (props.status === 'error') {
+    bgColor = "#F9C8C8";
+    AlertIcon = frown;
+  } else if (props.status === 'warning') {
+    bgColor = "#F9D9C8";
+    AlertIcon = alertTriangle;
+  } else if (props.status === 'success') {
+    bgColor = "#CEF7CD";
+    AlertIcon = checkCircle;
+  } else if (props.status === 'info') {
+    bgColor = "#F9EBC8";
+    AlertIcon = alertCircle;
+  }
   return (
     <div style={{
       display: 'flex',
@@ -15,14 +34,12 @@ export default function Alert(props) {
       textAlign: 'center',
       paddingLeft: '25px'
     }}>
-      <img src={icon} style={{
-        width: '17px',
-      }}/>
+      <img src={AlertIcon} alt={AlertIcon}/>      
       <p style={{
         color: '#444444',
         fontWeight: 'bolder'
       }}>
-        {message}
+        {props.message}
       </p>
     </div>
   )
