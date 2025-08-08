@@ -45,3 +45,9 @@
   flex-direction: column;
   gap: 30px;
 }
+
+.alert-components-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
+}
